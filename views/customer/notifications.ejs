@@ -1,0 +1,105 @@
+ <%-include('header.ejs') %>
+
+      <div class="dashboard-content">
+
+        <div class="page-toolbar">
+          <h2>Notifications</h2>
+          <div class="page-toolbar-actions">
+            <button type="button" class="btn btn-outline">
+              <i class="fa-solid fa-check-double"></i> Mark All as Read
+            </button>
+          </div>
+        </div>
+
+        <div data-tabs>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="all">All</button>
+            <button type="button" class="tab-btn" data-tab="unread">Unread</button>
+          </div>
+
+          <div class="tab-panel active" data-tab-panel="all">
+            <div class="dashboard-panel">
+              <div class="dashboard-panel-body no-pad">
+                <div class="notification-list">
+                  <div class="notification-item unread">
+                    <div class="notification-icon success"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="notification-body">
+                      <h5>Appointment Confirmed</h5>
+                      <p>Your visit with Dr. Sarah Mitchell on Jul 28 at 10:30 AM is confirmed.</p>
+                      <span class="notif-time">2 hours ago</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost">Mark read</button>
+                  </div>
+                  <div class="notification-item unread">
+                    <div class="notification-icon"><i class="fa-solid fa-flask"></i></div>
+                    <div class="notification-body">
+                      <h5>Lab Report Ready</h5>
+                      <p>Your Complete Blood Count report is ready to download from the Reports page.</p>
+                      <span class="notif-time">Yesterday</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost">Mark read</button>
+                  </div>
+                  <div class="notification-item">
+                    <div class="notification-icon warning"><i class="fa-solid fa-credit-card"></i></div>
+                    <div class="notification-body">
+                      <h5>Payment Due</h5>
+                      <p>Invoice INV-2041 of $85.00 is due on Aug 2.</p>
+                      <span class="notif-time">2 days ago</span>
+                    </div>
+                    <span class="text-muted" style="font-size:0.75rem;white-space:nowrap;">Read</span>
+                  </div>
+                  <div class="notification-item">
+                    <div class="notification-icon"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                    <div class="notification-body">
+                      <h5>Prescription Renewed</h5>
+                      <p>Dr. Sarah Mitchell renewed your Amlodipine prescription (RX2041).</p>
+                      <span class="notif-time">5 days ago</span>
+                    </div>
+                    <span class="text-muted" style="font-size:0.75rem;white-space:nowrap;">Read</span>
+                  </div>
+                  <div class="notification-item">
+                    <div class="notification-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="notification-body">
+                      <h5>Appointment Cancelled</h5>
+                      <p>Your appointment with Dr. James Carter on Apr 20 was cancelled and refunded.</p>
+                      <span class="notif-time">3 months ago</span>
+                    </div>
+                    <span class="text-muted" style="font-size:0.75rem;white-space:nowrap;">Read</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="unread" hidden>
+            <div class="dashboard-panel">
+              <div class="dashboard-panel-body no-pad">
+                <div class="notification-list">
+                  <div class="notification-item unread">
+                    <div class="notification-icon success"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="notification-body">
+                      <h5>Appointment Confirmed</h5>
+                      <p>Your visit with Dr. Sarah Mitchell on Jul 28 at 10:30 AM is confirmed.</p>
+                      <span class="notif-time">2 hours ago</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost">Mark read</button>
+                  </div>
+                  <div class="notification-item unread">
+                    <div class="notification-icon"><i class="fa-solid fa-flask"></i></div>
+                    <div class="notification-body">
+                      <h5>Lab Report Ready</h5>
+                      <p>Your Complete Blood Count report is ready to download from the Reports page.</p>
+                      <span class="notif-time">Yesterday</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost">Mark read</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+ <%-include('footer.ejs') %>

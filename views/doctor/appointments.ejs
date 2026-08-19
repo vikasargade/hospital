@@ -1,0 +1,155 @@
+ <%-include('header.ejs') %>
+
+      <div class="dashboard-content">
+
+        <div class="page-toolbar">
+          <h2>Manage Appointments</h2>
+          <div class="page-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-download"></i> Export Today
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="dashboard-panel-body">
+            <div data-tabs>
+              <div class="tabs">
+                <button type="button" class="tab-btn active" data-tab="today">Pending <span>3</span></button>
+                <button type="button" class="tab-btn" data-tab="upcoming">Confirm <span>2</span></button>
+                <button type="button" class="tab-btn" data-tab="completed">Completed <span>3</span></button>
+                <button type="button" class="tab-btn" data-tab="cancelled">Cancelled <span>1</span></button>
+              </div>
+
+              <div class="tab-panel active" data-tab-panel="today">
+                <div class="table-wrapper">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                      <% for(let i=0;i<joindata.length;i++) { %>
+                      <tr>
+                        <td><div class="table-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="" /><div><strong><%= joindata[i].p_name %></strong><span><%= joindata[i].p_gender %> · 42 yrs</span></div></div></td>
+                        <td> <%= new Date(joindata[i].app_date).toLocaleDateString('en-IN', { day: 'numeric',month: 'short',year: 'numeric'}).replace(',', '') %></td>
+                   
+                          <td><%= joindata[i].app_time %></td>
+                        <td><%= joindata[i].app_reason %></td>
+                        <td><span class="badge badge-approved"><%= joindata[i].app_status %></span></td>
+                        <td class="table-actions">
+                          <a href="/doctor/app_confirm/<%=joindata[i].appId%>" class="btn btn-sm btn-outline">Confirm</a>
+                          <a href="/doctor/app_reject/<%=joindata[i].appId%>" class="btn btn-sm btn-outline">Reject</a>
+                        </td>
+                      </tr>
+                      <% } %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel" data-tab-panel="upcoming" hidden>
+                <div class="table-wrapper">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                       <% for(let i=0;i<confirm.length;i++) { %>
+                      <tr>
+                        <td><div class="table-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="" /><div><strong><%=confirm[i].p_name%></strong><span><%=confirm[i].p_gender%> · 55 yrs</span></div></div></td>
+                         <td> <%= new Date(confirm[i].app_date).toLocaleDateString('en-IN', { day: 'numeric',month: 'short',year: 'numeric'}).replace(',', '') %></td>
+                   
+                        <td><%=confirm[i].app_time%></td>
+                        <td><%=confirm[i].app_reason%></td>
+                        <td><span class="badge badge-pending"><%=confirm[i].app_status%></span></td>
+                        <td class="table-actions">
+                          <a href="/doctor/app_complete/<%=confirm[i].appId%>" class="btn btn-sm btn-outline">Complete</a>
+                          <a href="/doctor/app_complete/<%=confirm[i].appId%>" class="btn btn-sm btn-outline">Reject</a>
+                        </td>
+                      </tr>
+                        <% } %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel" data-tab-panel="completed" hidden>
+                <div class="table-wrapper">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <% for(let i=0;i<completed.length;i++) { %>
+                      <tr>
+                        <td><div class="table-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="" /><div><strong><%=completed[i].p_name%></strong><span><%=completed[i].p_gender%> · 47 yrs</span></div></div></td>
+                           <td> <%= new Date(completed[i].app_date).toLocaleDateString('en-IN', { day: 'numeric',month: 'short',year: 'numeric'}).replace(',', '') %></td>
+                   
+                        <td><%=completed[i].app_time%></td>
+                        <td><%=completed[i].app_reason%></td>
+                        <td><span class="badge badge-pending"><%=completed[i].app_status%></span></td>
+                        <td class="table-actions"><a href="patients.html" class="btn btn-sm btn-outline">View</a></td>
+                      </tr>
+                      <% } %>
+                     
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel" data-tab-panel="cancelled" hidden>
+                <div class="table-wrapper">
+                  <table class="table">
+                    <thead>
+                      <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                   <tbody>
+    
+        <% for(let i=0;i<rejected.length;i++) {%>
+
+<tr>
+    <td>
+        <div class="table-user">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="" />
+
+            <div>
+                <strong><%=rejected[i].p_name%></strong>
+                <span><%=rejected[i].p_gender%> · 34 yrs</span>
+            </div>
+        </div>
+    </td>
+
+    <td>
+        <%= new Date(rejected[i].app_date)
+            .toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            })
+            .replace(',', '') %>
+    </td>
+
+    <td><%=rejected[i].app_time%></td>
+    <td><%=rejected[i].app_reason%></td>
+
+    <td>
+        <span class="badge badge-pending">
+            <%=rejected[i].app_status%>
+        </span>
+    </td>
+</tr>
+
+
+    <% } %>
+</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+ <%-include('footer.ejs') %>

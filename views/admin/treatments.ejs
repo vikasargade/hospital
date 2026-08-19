@@ -1,0 +1,181 @@
+ <%- include('header.ejs') %>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-title">
+            <h1>Treatments</h1>
+            <p>Available medical treatments &amp; procedures</p>
+          </div>
+        </div>
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="treatments-search" placeholder="Search treatments…" />
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-btn-wrap">
+            <button type="button" class="topbar-btn" data-notifications aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+          </div>
+          <div class="profile-dropdown">
+            <button type="button" class="profile-trigger">
+              <img data-current-user-avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80" alt="" />
+              <span class="profile-name" data-current-user-name>System Admin</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="profile-menu">
+              <div class="profile-menu-header">
+                <strong data-current-user-name>System Admin</strong>
+                <span data-current-user-email>admin@medicare.com</span>
+              </div>
+              <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+              <div class="divider"></div>
+              <a href="/admin/login" class="danger logout-btn" data-logout="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="page-toolbar">
+ 
+          <form action="<%= editTreatment ? '/admin/treatment_update/' + editTreatment.tid : '/admin/treatment_save' %>"
+      method="post" enctype="multipart/form-data">
+      <div class="modal-body">
+        <input type="hidden" name="id"
+       value="<%= editTreatment ? editTreatment.tid : '' %>">
+         <div class="form-group">
+            <label class="form-label" for="treat-image">Image <span class="required">*</span></label>
+           <input type="file" name="timage" class="form-control">
+
+<% if(editTreatment){ %>
+    <br>
+    <img src="/images/<%= editTreatment.timage %>" width="100">
+<% } %>
+          </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="treat-name">Treatment Name <span class="required">*</span></label>
+          <input
+type="text"
+name="tname"
+class="form-control"
+value="<%= editTreatment ? editTreatment.tname : '' %>"
+required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="treat-department">Department <span class="required">*</span></label>
+            <select id="treat-department" name="tdepartment" class="form-control" required>
+    <option value="">-- Select Department --</option>
+
+    <% for(let i = 0; i < dept.length; i++) { %>
+        <option
+            value="<%= dept[i].dept_name %>"
+            <%= editTreatment && editTreatment.tdepartment === dept[i].dept_name ? 'selected' : '' %>>
+            <%= dept[i].dept_name %>
+        </option>
+    <% } %>
+</select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="treat-duration">Duration</label>
+            <input
+type="text"
+name="tduration"
+class="form-control"
+value="<%= editTreatment ? editTreatment.tduration : '' %>">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="treat-price">Price (Rs) <span class="required">*</span></label>
+           <input
+type="number"
+name="tprice"
+class="form-control"
+value="<%= editTreatment ? editTreatment.tprice : '' %>"
+required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="treat-description">Description</label>
+     <textarea
+name="tdesc"
+class="form-control"
+rows="3"><%= editTreatment ? editTreatment.tdesc : '' %></textarea>  </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">
+
+<%= editTreatment ? 'Update Treatment' : 'Save Treatment' %>
+
+</button>
+      </div>
+    </form>
+    
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table" id="treatments-table">
+            <thead>
+              <tr>
+                <th>Treatment</th>
+                <th>Department</th>
+                <th>Duration</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+           <tbody>
+    <% for(let i = 0; i < treatments.length; i++) { %>
+        <tr>
+            <td>
+                <div class="d-flex align-items-center gap-2">
+                    <img src="/images/<%= treatments[i].timage %>"
+                         width="60"
+                         height="60"
+                         style="object-fit:cover;border-radius:5px;">
+
+                    <span><%= treatments[i].tname %></span>
+                </div>
+            </td>
+
+            <td><%= treatments[i].tdepartment %></td>
+
+            <td><%= treatments[i].tduration %></td>
+
+            <td>₹ <%= treatments[i].tprice %></td>
+
+            <td>
+                <span class="badge bg-success">Active</span>
+            </td>
+
+            <td>
+                <div class="d-flex gap-2">
+                    <a href="/admin/treatment_edit/<%= treatments[i].tid %>"
+                       class="btn btn-warning btn-sm">
+                        <i class="fa fa-pencil"></i>
+                    </a>
+
+                    <a href="/admin/treatment_delete/<%= treatments[i].tid %>"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure?')">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </div>
+            </td>
+        </tr>
+    <% } %>
+</tbody>
+          </table>
+        </div>
+        <div class="pagination" id="treatments-pagination"></div>
+      </main>
+    </div>
+  </div>
+
+ 
+
+   <%- include('footer.ejs') %>

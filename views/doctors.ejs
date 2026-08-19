@@ -1,0 +1,89 @@
+<%- include('header.ejs') %>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Find a Doctor</h1>
+        <div class="breadcrumb">
+          <a href="/index">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Doctors</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filters -->
+        <div class="search-filters" data-aos="fade-up">
+          <div class="filters-row">
+            <div class="filter-group">
+              <label for="doctor-search">Search by Name or Specialty</label>
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="doctor-search" data-doctor-search placeholder="e.g. Dr. Mitchell, Cardiologist..." />
+              </div>
+            </div>
+            <div class="filter-group">
+              <label for="doctor-dept-filter">Department</label>
+              <select id="doctor-dept-filter" class="form-control" data-doctor-dept-filter>
+                <option value="">All Departments</option>
+                 <% for(let i=0;i<dept.length;i++) { %>
+                <option value="<%=dept[i].did %>"> <%=dept[i].dept_name %></option>
+              <% } %>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-outline" data-filter-reset><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <span class="results-count" data-results-count>Showing all doctors</span>
+        </div>
+
+        
+    <section class="section">
+      <div class="container">
+        <div class="results-header">
+          <span class="results-count">Showing all <strong></strong> doctors</span>
+        </div>
+
+        <div class="doctor-grid">
+          <% for(let i=0;i<doctor.length;i++) { %>
+          <article class="doctor-card" data-aos="fade-up">
+            <a href="/doctor-details/<%=doctor[i].did%>" class="doctor-img">
+              <img src="/images/<%=doctor[i].dimage%>" alt="<%=doctor[i].dname%>" />
+              <span class="doctor-badge"><%=doctor[i].dexperience%>+ Years</span>
+            </a>
+            <div class="doctor-body">
+              <h4><a href="/doctor-details/<%=doctor[i].did%>"><%=doctor[i].dname%></a></h4>
+              <p class="specialty"><%=doctor[i].dspecialty%></p>
+              <div class="doctor-meta"><span><%=doctor[i].doc_departmentId%></span><span class="rating"><i class="fa-solid fa-star"></i> <%=doctor[i].drating %> <span>(218)</span></span></div>
+              <a href="/appointment" class="btn btn-primary btn-sm">Book Appointment</a>
+            </div>
+          </article>
+          <% } %>
+        </div>
+      </div>
+    </section>
+
+        <!-- <div class="doctor-grid" data-doctors-grid data-limit="12"></div> -->
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section bg-alt">
+      <div class="container">
+        <div class="cta-banner" data-aos="fade-up">
+          <div class="container">
+            <h2>Ready to Book Your Visit?</h2>
+            <p>Choose your doctor and pick a convenient time slot in under a minute.</p>
+            <div class="btn-group">
+              <a href="/appointment" class="btn btn-white btn-lg"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+              <a href="/departments" class="btn btn-outline-white btn-lg">Browse Departments</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ <%- include('footer.ejs') %> 

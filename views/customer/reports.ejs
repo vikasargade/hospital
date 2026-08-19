@@ -1,0 +1,92 @@
+ <%-include('header.ejs') %>
+
+      <div class="dashboard-content">
+
+        <div class="page-toolbar">
+          <h2>Medical Reports</h2>
+          <div class="page-toolbar-actions">
+            <span class="badge badge-success">4 ready</span>
+            <span class="badge badge-warning">1 pending</span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="form-control" placeholder="Search by report name, type, or doctor…" />
+          </div>
+          <select class="form-control">
+            <option value="all">All Types</option>
+            <option value="Lab Test">Lab Test</option>
+            <option value="Radiology">Radiology</option>
+            <option value="Cardiac Test">Cardiac Test</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Report Name</th>
+                <th>Type</th>
+                <th>Ordered By</th>
+                <th>Date</th>
+                <th>Size</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><div class="stat-icon blue" style="width:38px;height:38px;font-size:1rem;"><i class="fa-solid fa-flask"></i></div><div><strong>Complete Blood Count</strong><span>Pathology</span></div></div></td>
+                <td>Lab Test</td>
+                <td>Dr. Sarah Mitchell</td>
+                <td>Jul 18, 2026</td>
+                <td>420 KB</td>
+                <td><span class="badge badge-success">Ready</span></td>
+                <td class="table-actions"><button type="button" class="btn btn-sm btn-outline"><i class="fa-solid fa-download"></i> Download</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><div class="stat-icon blue" style="width:38px;height:38px;font-size:1rem;"><i class="fa-solid fa-heart-pulse"></i></div><div><strong>ECG Report</strong><span>Cardiology</span></div></div></td>
+                <td>Cardiac Test</td>
+                <td>Dr. Sarah Mitchell</td>
+                <td>May 02, 2026</td>
+                <td>1.1 MB</td>
+                <td><span class="badge badge-success">Ready</span></td>
+                <td class="table-actions"><button type="button" class="btn btn-sm btn-outline"><i class="fa-solid fa-download"></i> Download</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><div class="stat-icon blue" style="width:38px;height:38px;font-size:1rem;"><i class="fa-solid fa-x-ray"></i></div><div><strong>Chest X-Ray</strong><span>Radiology</span></div></div></td>
+                <td>Radiology</td>
+                <td>Dr. James Carter</td>
+                <td>Apr 21, 2026</td>
+                <td>3.4 MB</td>
+                <td><span class="badge badge-success">Ready</span></td>
+                <td class="table-actions"><button type="button" class="btn btn-sm btn-outline"><i class="fa-solid fa-download"></i> Download</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><div class="stat-icon blue" style="width:38px;height:38px;font-size:1rem;"><i class="fa-solid fa-flask"></i></div><div><strong>Lipid Profile</strong><span>Pathology</span></div></div></td>
+                <td>Lab Test</td>
+                <td>Dr. Sarah Mitchell</td>
+                <td>Feb 10, 2026</td>
+                <td>310 KB</td>
+                <td><span class="badge badge-success">Ready</span></td>
+                <td class="table-actions"><button type="button" class="btn btn-sm btn-outline"><i class="fa-solid fa-download"></i> Download</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><div class="stat-icon blue" style="width:38px;height:38px;font-size:1rem;"><i class="fa-solid fa-flask"></i></div><div><strong>Thyroid Panel</strong><span>Pathology</span></div></div></td>
+                <td>Lab Test</td>
+                <td>Dr. Sarah Mitchell</td>
+                <td>Jul 20, 2026</td>
+                <td>—</td>
+                <td><span class="badge badge-warning">Pending</span></td>
+                <td class="table-actions"><span class="text-muted">Awaiting results</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+ <%-include('footer.ejs') %>
